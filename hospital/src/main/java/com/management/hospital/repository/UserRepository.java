@@ -1,0 +1,14 @@
+package com.management.hospital.repository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.management.hospital.Entity.User;
+import com.management.hospital.Entity.type.AuthProviderType;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+
+    Optional<User> findByUsername(String username);
+    Optional<User> findByProviderIdAndProviderType(String providerId, AuthProviderType providerType);
+}
